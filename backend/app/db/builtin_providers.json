@@ -34,6 +34,15 @@
     "base_url": "https://"
   },
   {
+    "id": "gpg",
+    "name": "GPG Local Proxy",
+    "type": "built-in",
+    "logo": "Gemini",
+    "api_key": "",
+    "base_url": "http://192.168.68.234:8888/v1",
+    "models": ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest", "gemini-4-hydrogen"]
+  },
+  {
     "id": "gemini",
     "name": "Gemini",
     "type": "built-in",

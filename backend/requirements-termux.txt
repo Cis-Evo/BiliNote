@@ -1,0 +1,15 @@
+# Termux aarch64 (Python 3.14) 轻量无编译依赖清单
+# 安装命令: pip install --only-binary :all: -r requirements-termux.txt
+fastapi<0.100
+pydantic<2
+uvicorn
+starlette<0.28.0
+sqlalchemy
+python-dotenv
+python-multipart
+blinker
+requests
+httpx
+openai<2
+yt-dlp
+ffmpeg-python

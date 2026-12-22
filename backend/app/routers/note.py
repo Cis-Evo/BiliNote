@@ -7,7 +7,7 @@ from typing import Optional
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, HTTPException, BackgroundTasks, UploadFile, File
-from pydantic import BaseModel, validator, field_validator, model_validator
+from pydantic import BaseModel, validator, root_validator
 from dataclasses import asdict
 
 from app.db.video_task_dao import get_task_by_video
@@ -55,8 +55,7 @@ class VideoRequest(BaseModel):
     #   {"language": "zh", "full_text": "...", "segments": [{"start","end","text"}, ...]}
     prefetched_transcript: Optional[dict] = None
 
-    @model_validator(mode="before")
-    @classmethod
+    @root_validator(pre=True)
     def normalize_url(cls, data):
         # 稍后再看/收藏夹/带追踪参数的 B 站链接先规范化成标准 /video/BVxxx 形式，
         # 后续校验和 yt-dlp 下载拿到的都是干净链接
@@ -64,7 +63,7 @@ class VideoRequest(BaseModel):
             data["video_url"] = normalize_video_url(str(data["video_url"]))
         return data
 
-    @field_validator("video_url")
+    @validator("video_url")
     def validate_supported_url(cls, v):
         url = str(v)
         parsed = urlparse(url)
@@ -155,13 +154,6 @@ def run_note_task(task_id: str, video_url: str, platform: str, quality: Download
         logger.warning(f"任务 {task_id} 执行失败，跳过保存")
         return
     save_note_to_file(task_id, note)
-
-    # 自动建立向量索引（用于 AI 问答），失败不影响笔记生成
-    try:
-        from app.services.vector_store import VectorStoreManager
-        VectorStoreManager().index_task(task_id)
-    except Exception as e:
-        logger.warning(f"向量索引失败（不影响笔记）: {e}")
 
 
 @router.post('/delete_task')

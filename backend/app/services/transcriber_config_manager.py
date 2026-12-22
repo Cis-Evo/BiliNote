@@ -35,7 +35,7 @@ class TranscriberConfigManager:
         return {
             "transcriber_type": data.get(
                 "transcriber_type",
-                os.getenv("TRANSCRIBER_TYPE", "fast-whisper"),
+                os.getenv("TRANSCRIBER_TYPE", "gemini-audio"),
             ),
             "whisper_model_size": data.get(
                 "whisper_model_size",

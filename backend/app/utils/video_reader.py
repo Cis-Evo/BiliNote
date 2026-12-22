@@ -5,7 +5,6 @@ import re
 import subprocess
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import ffmpeg
-from PIL import Image, ImageDraw, ImageFont
 
 from app.utils.logger import get_logger
 from app.utils.path_helper import get_app_dir
@@ -112,6 +111,7 @@ class VideoReader:
         return [image_files[i:i + group_size] for i in range(0, len(image_files), group_size)]
 
     def concat_images(self, image_paths: list[str], name: str) -> str:
+        from PIL import Image, ImageDraw, ImageFont
         os.makedirs(self.grid_dir, exist_ok=True)
         font = ImageFont.truetype(self.font_path, 48) if os.path.exists(self.font_path) else ImageFont.load_default()
         images = []
